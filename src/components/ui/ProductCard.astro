@@ -1,0 +1,5 @@
+---
+interface Props { category: string; title: string; description: string; href: string }
+const { category, title, description, href } = Astro.props;
+---
+<article class="product-card"><div class="product-card__art" aria-hidden="true"><span></span></div><div class="product-card__body"><p class="ds-label">{category}</p><h3>{title}</h3><p>{description}</p><a class="text-link" href={href}>Saznajte više <span aria-hidden="true">↗</span></a></div></article>

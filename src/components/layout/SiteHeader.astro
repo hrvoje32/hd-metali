@@ -1,0 +1,26 @@
+---
+import { navigation, site } from '../../config/site';
+
+const { pathname } = Astro.url;
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${site.name}, početna stranica`}>
+    <img src="/images/hd-metali-logo.webp" alt="" width="660" height="534" />
+  </a>
+  <details class="mobile-menu">
+    <summary aria-label="Izbornik">Izbornik <span aria-hidden="true">☰</span></summary>
+    <nav aria-label="Mobilna navigacija"><ul>{navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></nav>
+  </details>
+  <nav class="desktop-nav" aria-label="Glavna navigacija">
+    <ul class="site-nav">
+      {
+        navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

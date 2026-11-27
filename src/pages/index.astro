@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import ProductSearch from '../components/homepage/ProductSearch';
+import '../styles/home.scss';
+const partners = [
+  { name: 'Podravka', src: '/images/partners/podravka.webp' },
+  { name: 'Hartmann', src: '/images/partners/hartmann.webp' },
+  { name: 'Belupo', src: '/images/partners/belupo.webp' },
+];
+---
+<BaseLayout title="HD METALI — Željezarija" description="Metalurgija, vijčana roba i ogradni sustavi. Istražite asortiman HD Metali i pošaljite upit." preloadImage="/images/industrial-hero.webp">
+  <header class="home-header" id="vrh">
+    <a class="home-brand" href="/" aria-label="HD Metali — početna"><img src="/images/hd-metali-logo.webp" alt="" width="660" height="534" /></a>
+    <nav class="home-nav" aria-label="Glavna navigacija"><a href="#vrh">Početna</a><details class="nav-dropdown"><summary>Asortiman</summary><div><a href="#metalurgija">Crna metalurgija</a><a href="#vijcana-roba">Vijčana roba</a><a href="#ograde">Ograde i žice</a></div></details><a href="#alati">Kalkulatori</a><a href="#alati">Katalozi</a><a href="#o-nama">O nama</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="nav-cta" href="mailto:hdmetali@hdmetali.hr?subject=Upit%20za%20ponudu">Zatraži ponudu</a>
+    <details class="home-mobile"><summary>Izbornik <span aria-hidden="true">☰</span></summary><nav aria-label="Mobilna navigacija"><a href="#vrh">Početna</a><a href="#asortiman">Asortiman</a><a href="#alati">Kalkulatori i katalozi</a><a href="#o-nama">O nama</a><a href="#kontakt">Kontakt</a><a href="mailto:hdmetali@hdmetali.hr?subject=Upit%20za%20ponudu">Zatraži ponudu</a></nav></details>
+  </header>
+  <main id="glavni-sadrzaj" class="home">
+    <section class="hero" aria-labelledby="hero-title"><div class="hero-image" aria-hidden="true"></div><div class="hero-shade"></div><div class="hero-content"><p class="kicker"><span></span> HD METALI / ŽELJEZARIJA</p><h1 id="hero-title">VE ZA<br /><em>METALNU INDUSTRIJU</em></h1><p class="hero-copy">Najveći izbor crne metalurgije, vijčane robe i ogradnih sustava</p><div class="hero-actions"><a class="home-button primary" href="#asortiman">Istražite asortiman <span>↗</span></a><a class="home-button ghost" href="mailto:hdmetali@hdmetali.hr?subject=Upit%20za%20ponudu">Zatražite ponudu <span>↗</span></a></div></div><div class="hero-bottom"><span>METAL / OBLIK / PRIMJENA</span><a href="#uvod">Otkrijte više <span>↓</span></a><span>01 / 04</span></div></section>
+    <section class="partner-strip" aria-labelledby="partners-heading"><div class="partner-heading home-wrap"><div><p class="section-index">SURADNJA / PARTNERI</p><h2 id="partners-heading">Tvrtke koje nam vjeruju</h2></div></div><div class="partner-window" tabindex="0" role="region" aria-label="Partneri. Pomicanje se zaustavlja dok je područje u fokusu."><div class="partner-track">{[0, 1, 2, 3, 4, 5, 6, 7].map((copy) => <div class="partner-group" aria-hidden={copy > 0 ? 'true' : undefined}>{partners.map((partner) => <div class="partner-item"><span class="partner-logo"><img src={partner.src} alt="" width="512" height="220" loading={copy === 0 ? "eager" : "lazy"} /></span><strong>{partner.name}</strong></div>)}</div>)}</div></div></section>
+    <section class="material-reveal" id="uvod" aria-label="Od ideje do materijala"><div class="material-reveal__sticky"><div class="material-reveal__dark"><p class="material-reveal__label">OD IDEJE DO PROJEKTA</p><h2>Prava ideja.<br /><em>Pravi materijal.</em></h2><span aria-hidden="true">↓</span></div><div class="material-reveal__light"><p class="material-reveal__label">ISTRAŽITE ASORTIMAN</p><h2>Čvrsta osnova<br /><em>za svaki oblik.</em></h2></div></div></section>
+    <section class="categories" id="asortiman"><div class="home-wrap"><div class="section-top"><div><p class="section-index">02 / ASORTIMAN</p><h2>Pronađite ono<br /><em>što vas pokreće.</em></h2></div><p>Od osnovnog materijala do završnog detalja — istražite područja naše ponude.</p></div><div class="category-layout"><a class="category category-main" id="metalurgija" href="/asortiman/"><div class="cat-visual cat-steel"><span class="cat-shape"></span></div><div class="cat-caption"><div><span>01 / MATERIJAL</span><h3>Crna metalurgija</h3><p>Cijevi, profili, limovi i nosači.</p></div><b aria-hidden="true">↗</b></div></a><div class="category-stack"><a class="category" id="vijcana-roba" href="/asortiman/"><div class="cat-visual cat-bolt"><svg viewBox="0 0 400 220" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M95 71 L150 39 L203 70 L203 132 L150 163 L95 132 Z M150 39 V102 M95 71 L150 102 L203 70 M150 102 V163"/><path d="M203 78 L307 138 L307 170 L203 110 M215 86 L215 116 M228 94 L228 124 M241 101 L241 131 M254 109 L254 139 M267 116 L267 146 M280 124 L280 154 M293 131 L293 161"/></g></svg></div><div class="cat-caption"><div><span>02 / SPOJEVI</span><h3>Vijčana roba</h3><p>Vijci, matice, podloške i pribor.</p></div><b aria-hidden="true">↗</b></div></a><a class="category" id="ograde" href="/asortiman/"><div class="cat-visual cat-fence"><span></span></div><div class="cat-caption"><div><span>03 / PROSTOR</span><h3>Ograde i žice</h3><p>Paneli, pletiva i prateći elementi.</p></div><b aria-hidden="true">↗</b></div></a></div></div><p class="category-note">Prikazane kategorije služe kao pregled ponude. Za dostupnost i detalje pošaljite upit.</p></div></section>
+    <section class="story" id="prica"><div class="home-wrap"><div class="section-top"><div><p class="section-index">03 / OD MATERIJALA DO PROJEKTA</p><h2>Snaga je<br /><em>u detaljima.</em></h2></div><p>Svaki projekt ima svoj put. Pratite kako se materijal, spoj i primjena susreću u jednoj cjelini.</p></div><div class="story-timeline" aria-hidden="true"><span></span></div><div class="story-grid"><article class="story-chapter"><span>01</span><div class="story-art art-material" aria-hidden="true"><i></i><i></i><i></i></div><h3>Materijal</h3><p>Profil, lim ili cijev — početna točka svake konstrukcije.</p></article><article class="story-chapter"><span>02</span><div class="story-art art-precision" aria-hidden="true"><i></i><i></i><i></i></div><h3>Preciznost</h3><p>Spojni elementi povezuju pojedinačne dijelove.</p></article><article class="story-chapter"><span>03</span><div class="story-art art-application" aria-hidden="true"><i></i><i></i><i></i></div><h3>Primjena</h3><p>Različiti oblici otvaraju prostor različitim rješenjima.</p></article><article class="story-chapter"><span>04</span><div class="story-art art-realisation" aria-hidden="true"><i></i><i></i><i></i></div><h3>Realizacija</h3><p>Od odabira materijala do izvedbe vašeg projekta.</p></article></div></div></section>
+    <section class="discovery home-wrap" id="pretraga"><div><p class="section-index">04 / BRZI PRONALAZAK</p><h2>Znate što<br /><em>tražite?</em></h2><p>Pretražite ogledne pojmove i pronađite odgovarajuću kategoriju.</p></div><ProductSearch client:visible /><noscript><p>Za pretragu uključite JavaScript. Kategorije su dostupne putem poveznica iznad.</p></noscript></section>
+    <section class="enquiry-story" aria-label="Od upita do ponude"><div class="home-wrap enquiry-layout"><div class="enquiry-copy"><p class="section-index">OD UPITA DO PONUDE</p><div class="enquiry-stage is-active"><h2>Najprije,<br /><em>vaš upit.</em></h2><p>Recite nam što vam je potrebno: vrstu materijala, dimenzije i okvirnu količinu. Pošaljite upit e-poštom, a za dodatne informacije slobodno nas nazovite.</p></div><div class="enquiry-stage"><h2>Odaberite<br /><em>materijal.</em></h2><p>Opišite proizvod ili materijal koji tražite. Ako niste sigurni u naziv, navedite za što vam je potreban.</p></div><div class="enquiry-stage"><h2>Navedite<br /><em>detalje.</em></h2><p>Dodajte dimenzije i okvirnu količinu kako bismo lakše razumjeli što vam je potrebno.</p></div><div class="enquiry-stage"><h2>Pošaljite<br /><em>upit.</em></h2><p>Javite nam se e-poštom ili telefonom kako biste provjerili dostupnost i zatražili ponudu.</p></div><a class="home-button primary" href="mailto:hdmetali@hdmetali.hr?subject=Upit%20za%20ponudu">Pošaljite upit <span aria-hidden="true">↗</span></a><div class="enquiry-steps" role="group" aria-label="Koraci upita" hidden><button type="button" aria-pressed="true">01 / UPIT</button><button type="button" aria-pressed="false">02 / MATERIJAL</button><button type="button" aria-pressed="false">03 / MJERE</button><button type="button" aria-pressed="false">04 / KONTAKT</button></div></div><div class="enquiry-visual" aria-hidden="true"><svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet"><path class="enquiry-path-base" d="M28 388 C165 388 94 58 300 100 S449 423 574 88" pathLength="1000" /><path class="enquiry-path-progress" d="M28 388 C165 388 94 58 300 100 S449 423 574 88" pathLength="1000" /></svg><div class="enquiry-card"><span>HD METALI / UPIT</span><strong>01</strong><p>Svaki projekt počinje razgovorom.</p><i></i></div><div class="enquiry-tag">MATERIJAL <span> / </span> DIMENZIJE <span> / </span> KOLIČINA</div></div></div></section>
+    <section class="tools" id="alati"><div class="home-wrap"><div class="section-top"><div><p class="section-index">05 / DIGITALNI ALATI</p><h2>Više jasnoće.<br /><em>Bolje odluke.</em></h2></div><p>Pripremamo praktične alate koji će vam pomoći pri planiranju.</p></div><div class="tools-list"><article><span>01</span><h3>Kalkulator težine čelika</h3><p>Informativni izračun mase.</p><small>U PRIPREMI</small></article><article><span>02</span><h3>Kalkulator ograde</h3><p>Planiranje potrebnih elemenata.</p><small>U PRIPREMI</small></article><article><span>03</span><h3>Digitalni katalozi</h3><p>Dokumenti na jednom mjestu.</p><small>U PRIPREMI</small></article><article><span>04</span><h3>HD Asistent</h3><p>Podrška pri pronalasku informacija.</p><small>U PRIPREMI</small></article></div></div></section>
+    <section class="about home-wrap" id="o-nama"><div class="about-visual" aria-hidden="true"><span>HD<br />METALI</span><div class="about-lines"></div></div><div class="about-copy"><p class="section-index">06 / O NAMA</p><h2>Materijal za<br /><em>ono što gradite.</em></h2><p>HD METALI d.o.o. je trgovina metalom i vijčanom robom. U našoj ponudi pronaći ćete i ograde te žice za različite primjene.</p><a class="under-link" href="#kontakt">Stupite u kontakt <span>↗</span></a></div></section>
+    <section class="closing"><div class="home-wrap"><p class="section-index">07 / VAŠ SLJEDEĆI KORAK</p><h2>Vaš projekt<br />počinje ovdje<span>.</span></h2><div><p>Imate pitanje o materijalu ili trebate ponudu? Javite nam se.</p><a class="home-button dark" href="mailto:hdmetali@hdmetali.hr?subject=Upit%20za%20ponudu">Zatražite ponudu <span>↗</span></a><a class="closing-link" href="#asortiman">Istražite asortiman</a></div></div></section>
+  </main>
+  <footer class="home-footer" id="kontakt"><div class="home-wrap"><div class="footer-grid"><div><a class="home-brand" href="#vrh" aria-label="HD Metali — povratak na vrh"><img src="/images/hd-metali-logo.webp" alt="" width="660" height="534" loading="lazy" /></a><p>Metal, spojni elementi<br />i ogradni sustavi.</p></div><div><h2>ISTRAŽITE</h2><a href="#metalurgija">Crna metalurgija</a><a href="#vijcana-roba">Vijčana roba</a><a href="#ograde">Ograde i žice</a><a href="#alati">Alati u pripremi</a></div><div><h2>KONTAKT</h2><a href="tel:+38548625490">+385 48 625 490</a><a href="tel:+385989876501">+385 98 987 6501</a><a href="tel:+385992168431">+385 99 216 8431</a><a href="mailto:hdmetali@hdmetali.hr">hdmetali@hdmetali.hr</a></div><div><h2>HD METALI d.o.o.</h2><p>Za informacije o proizvodima i ponudi, kontaktirajte nas telefonom ili e-poštom.</p><span class="footer-pending">Politika privatnosti — u pripremi</span></div></div><div class="footer-bottom"><span>© {new Date().getFullYear()} HD METALI d.o.o.</span><a href="#vrh">Povratak na vrh ↑</a></div></div></footer>
+  <details class="assistant-launcher"><summary aria-label="Otvori informacije o HD Asistentu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-4 2v-4a7.5 7.5 0 1 1 15-5.5Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="3"/></svg><span>HD Asistent</span></summary><div class="assistant-panel"><div class="assistant-panel__head"><span class="assistant-avatar" aria-hidden="true">HD</span><span><strong>HD Asistent</strong><small>U pripremi</small></span></div><div class="assistant-panel__body"><p>Pozdrav! Asistent je u pripremi. Za pitanja o asortimanu ili ponudi možete nam poslati e-poštu.</p><a href="mailto:hdmetali@hdmetali.hr">Pošaljite upit</a></div></div></details>
+</BaseLayout>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const header = document.querySelector<HTMLElement>('.home-header');
+  const desktopNav = document.querySelector<HTMLElement>('.home-nav');
+  const mobile = document.querySelector<HTMLDetailsElement>('.home-mobile');
+  const partnerStrip = document.querySelector<HTMLElement>('.partner-strip');
+  partnerStrip?.classList.add('is-ready');
+  const updateHeader = () => {
+    if (!header) return;
+    const compact = window.scrollY > 150 && !desktopNav?.contains(document.activeElement);
+    header.classList.toggle('is-scrolled', compact);
+    if (!compact && window.matchMedia('(min-width: 851px)').matches && mobile?.open) mobile.open = false;
+  };
+  window.addEventListener('scroll', updateHeader, { passive: true }); updateHeader();
+  desktopNav?.addEventListener('focusout', () => requestAnimationFrame(updateHeader));
+  mobile?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { mobile.open = false; }));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { document.querySelectorAll<HTMLDetailsElement>('.home-header details[open], .assistant-launcher[open]').forEach((item) => { item.open = false; item.querySelector<HTMLElement>('summary')?.focus(); }); } });
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-content > *', { y: 22, opacity: 0, duration: .85, stagger: .11, ease: 'power2.out', clearProps: 'all' });
+    gsap.to('.hero-image', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    const reveal = document.querySelector<HTMLElement>('.material-reveal');
+    if (reveal) {
+      reveal.classList.add('is-enhanced');
+      gsap.fromTo('.material-reveal__light', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(150% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: reveal, start: 'top top', end: 'bottom bottom', scrub: .3 } });
+    }
+    gsap.utils.toArray<HTMLElement>('.section-top, .discovery, .about, .closing .home-wrap').forEach((section) => {
+      gsap.from(section.children, { y: 32, opacity: 0, stagger: .12, duration: .8, ease: 'power2.out', clearProps: 'all', scrollTrigger: { trigger: section, start: 'top 88%', once: true } });
+    });
+    gsap.utils.toArray<HTMLElement>('.category, .story-chapter, .tools-list article').forEach((item) => {
+      gsap.from(item, { y: 28, opacity: 0, duration: .7, ease: 'power2.out', clearProps: 'all', scrollTrigger: { trigger: item, start: 'top 92%', once: true } });
+    });
+    gsap.utils.toArray<HTMLElement>('.story-chapter').forEach((item) => { gsap.fromTo(item.querySelector('.story-art'), { y: 18 }, { y: -18, ease: 'none', scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    gsap.fromTo('.story-timeline span', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.story-grid', start: 'top 90%', end: 'bottom 35%', scrub: true } });
+    gsap.utils.toArray<HTMLElement>('.story-chapter').forEach((item) => {
+      gsap.from(item.querySelectorAll('.story-art i'), { x: 30, rotation: 8, opacity: 0, duration: .9, stagger: .13, ease: 'power2.out', clearProps: 'all', scrollTrigger: { trigger: item, start: 'top 78%', once: true } });
+    });
+    gsap.fromTo('.enquiry-path-progress', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.enquiry-story', start: 'top 80%', end: 'bottom 45%', scrub: .5 } });
+    gsap.from('.enquiry-card', { y: 24, rotation: -3, duration: 1, ease: 'power2.out', clearProps: 'all', scrollTrigger: { trigger: '.enquiry-story', start: 'top 75%', once: true } });
+    return () => reveal?.classList.remove('is-enhanced');
+  });
+  motion.add('(min-width: 851px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+    const section = document.querySelector<HTMLElement>('.enquiry-story');
+    const stages = gsap.utils.toArray<HTMLElement>('.enquiry-stage');
+    const steps = gsap.utils.toArray<HTMLButtonElement>('.enquiry-steps button');
+    const stepsContainer = document.querySelector<HTMLElement>('.enquiry-steps');
+    const number = document.querySelector<HTMLElement>('.enquiry-card strong');
+    const caption = document.querySelector<HTMLElement>('.enquiry-card p');
+    const labels = ['Svaki projekt počinje razgovorom.', 'Pronađite pravi materijal.', 'Dimenzije i količina čine razliku.', 'Kontaktirajte nas za ponudu.'];
+    if (!section || !number || !caption || !stepsContainer || stages.length !== 4) return;
+    let active = -1;
+    section.classList.add('is-sequenced');
+    stepsContainer.hidden = false;
+    const updateStage = (progress: number) => {
+      const index = Math.min(3, Math.floor(progress * 4));
+      if (index === active) return;
+      active = index;
+      stages.forEach((stage, i) => { stage.hidden = i !== index; stage.classList.toggle('is-active', i === index); });
+      steps.forEach((step, i) => { step.classList.toggle('is-active', i <= index); step.setAttribute('aria-pressed', String(i === index)); });
+      number.textContent = String(index + 1).padStart(2, '0');
+      caption.textContent = labels[index] ?? '';
+      gsap.fromTo([stages[index], number, caption], { y: 14, opacity: .2 }, { y: 0, opacity: 1, duration: .4, ease: 'power2.out', overwrite: true });
+    };
+    updateStage(0);
+    const trigger = ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom bottom', onUpdate: (self) => { section.style.setProperty('--enquiry-progress', String(self.progress)); updateStage(self.progress); } });
+    const handlers = steps.map((step, index) => { const handler = () => { const top = section.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: top + (section.offsetHeight - window.innerHeight) * (index + .1) / 4, behavior: 'smooth' }); }; step.addEventListener('click', handler); return handler; });
+    return () => { trigger.kill(); steps.forEach((step, i) => { const handler = handlers[i]; if (handler) step.removeEventListener('click', handler); }); stepsContainer.hidden = true; section.classList.remove('is-sequenced'); section.style.removeProperty('--enquiry-progress'); stages.forEach((stage) => { stage.hidden = false; gsap.set(stage, { clearProps: 'all' }); }); number.textContent = '01'; caption.textContent = labels[0] ?? ''; };
+  });
+  motion.add('(max-width: 850px)', () => {
+    const section = document.querySelector<HTMLElement>('.enquiry-story');
+    const stages = gsap.utils.toArray<HTMLElement>('.enquiry-stage');
+    const steps = gsap.utils.toArray<HTMLButtonElement>('.enquiry-steps button');
+    const stepsContainer = document.querySelector<HTMLElement>('.enquiry-steps');
+    const number = document.querySelector<HTMLElement>('.enquiry-card strong');
+    const caption = document.querySelector<HTMLElement>('.enquiry-card p');
+    const labels = ['Svaki projekt počinje razgovorom.', 'Pronađite pravi materijal.', 'Dimenzije i količina čine razliku.', 'Kontaktirajte nas za ponudu.'];
+    if (!section || !number || !caption || !stepsContainer || stages.length !== 4) return;
+    section.classList.add('is-interactive');
+    stepsContainer.hidden = false;
+    const updateStage = (index: number) => {
+      stages.forEach((stage, i) => { stage.hidden = i !== index; stage.classList.toggle('is-active', i === index); });
+      steps.forEach((step, i) => { step.classList.toggle('is-active', i <= index); step.setAttribute('aria-pressed', String(i === index)); });
+      section.style.setProperty('--enquiry-progress', String((index + 1) / 4));
+      number.textContent = String(index + 1).padStart(2, '0');
+      caption.textContent = labels[index] ?? '';
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo([stages[index], number, caption], { y: 10, opacity: .35 }, { y: 0, opacity: 1, duration: .3, overwrite: true });
+    };
+    const handlers = steps.map((step, index) => { const handler = () => updateStage(index); step.addEventListener('click', handler); return handler; });
+    updateStage(0);
+    return () => { steps.forEach((step, i) => { const handler = handlers[i]; if (handler) step.removeEventListener('click', handler); }); stepsContainer.hidden = true; section.classList.remove('is-interactive'); section.style.removeProperty('--enquiry-progress'); stages.forEach((stage) => { stage.hidden = false; gsap.set(stage, { clearProps: 'all' }); }); gsap.set([number, caption], { clearProps: 'all' }); number.textContent = '01'; caption.textContent = labels[0] ?? ''; };
+  });
+  motion.add('(max-width: 850px) and (prefers-reduced-motion: no-preference)', () => {
+    const chapters = gsap.utils.toArray<HTMLElement>('.story-chapter');
+    const triggers = chapters.map((chapter) => {
+      chapter.style.setProperty('--chapter-progress', '0');
+      return ScrollTrigger.create({ trigger: chapter, start: 'top 90%', end: 'bottom 65%', onUpdate: (self) => chapter.style.setProperty('--chapter-progress', String(self.progress)) });
+    });
+    return () => { triggers.forEach((trigger) => trigger.kill()); chapters.forEach((chapter) => chapter.style.removeProperty('--chapter-progress')); };
+  });
+  window.addEventListener('astro:before-swap', () => { motion.revert(); window.removeEventListener('scroll', updateHeader); }, { once: true });
+</script>

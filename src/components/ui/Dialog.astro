@@ -1,0 +1,5 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog id={id} aria-labelledby={`${id}-title`} class="ds-dialog"><h2 id={`${id}-title`}>{title}</h2><slot /><form method="dialog"><button class="ds-button ds-button--secondary">Zatvori</button></form></dialog>

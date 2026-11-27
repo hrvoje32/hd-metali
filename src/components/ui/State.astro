@@ -1,0 +1,5 @@
+---
+interface Props { kind: 'loading' | 'empty' | 'error'; title: string; message: string }
+const { kind, title, message } = Astro.props;
+---
+<div class:list={['state', `state--${kind}`]} role={kind === 'error' ? 'alert' : 'status'}>{kind === 'loading' && <span class="spinner" aria-hidden="true"></span>}<div><strong>{title}</strong><p>{message}</p></div></div>

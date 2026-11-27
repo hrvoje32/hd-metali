@@ -1,0 +1,39 @@
+---
+import { site } from '../../config/site';
+import '../../styles/global.scss';
+import '../../styles/design-system.scss';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+  preloadImage?: string;
+}
+
+const {
+  title = site.defaultTitle,
+  description = site.defaultDescription,
+  noIndex = true,
+  preloadImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0B0D0E" />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico?v=hd-metali-3" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/hd-metali-icon.png?v=hd-metali-3" />
+    <link rel="apple-touch-icon" href="/hd-metali-icon.png?v=hd-metali-3" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
+    <slot />
+  </body>
+</html>

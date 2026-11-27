@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import FormField from '../components/ui/FormField.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import SpecTable from '../components/ui/SpecTable.astro';
+import State from '../components/ui/State.astro';
+import Dialog from '../components/ui/Dialog.astro';
+import Divider from '../components/ui/Divider.astro';
+const colours = [['Carbon','#0B0D0E'],['Graphite','#202225'],['Steel','#92989E'],['White','#F2F3F4'],['Lime','#D5E54C'],['Olive','#343A1D']];
+---
+<BaseLayout title="Sustav dizajna — HD METALI">
+  <SiteHeader />
+  <main id="glavni-sadrzaj" class="design-preview">
+    <section class="preview-hero wrap"><Breadcrumbs items={[{label:'Početna',href:'/'},{label:'Sustav dizajna'}]} /><p class="ds-label">HD METALI / DESIGN SYSTEM 01</p><h1>Materijal.<br /><em>Forma.</em><br />Preciznost.</h1><p class="preview-intro">Vizualni jezik koji spaja industrijsku jasnoću i arhitektonsku suzdržanost.</p><div class="preview-hero__mark" aria-hidden="true"><i></i><i></i><i></i></div><p class="preview-index">01 — 08 / ELEMENTI SUSTAVA</p></section>
+    <section class="preview-section wrap"><SectionHeading eyebrow="01 / IDENTITET" title="Prepoznatljiv potpis." description="Privremeni tipografski prikaz. Za primjenu cjelovitog znaka potreban je odobren izvorni logotip." /><div class="logo-sample"><span class="brand__name">HD METALI</span><span class="brand__descriptor">ŽELJEZARIJA</span></div><Divider label="PALETA / 02" /><div class="swatches">{colours.map(([name, value]) => <div><div class="swatch" style={`background:${value}`}></div><strong>{name}</strong><span>{value}</span></div>)}</div></section>
+    <section class="preview-section preview-light"><div class="wrap"><SectionHeading eyebrow="03 / TIPOGRAFIJA" title="Jasnoća u svakom mjerilu." /><div class="type-grid"><div><span class="ds-label">BARLOW CONDENSED / NASLOVI</span><p class="type-display">Oblik koji traje.</p></div><div><span class="ds-label">MANROPE / TEKST</span><p>Materijali, dimenzije i detalji zaslužuju jednako pažljivo oblikovano iskustvo. Čelik, čvrstoća, žica, šipka, građa.</p><span class="ds-label">IBM PLEX MONO / TEHNIČKI PODACI</span><p class="mono">Č Ć Đ Š Ž / 0123456789 / mm · kg · m</p></div></div></div></section>
+    <section class="preview-section wrap"><SectionHeading eyebrow="04 / INTERAKCIJE" title="Jednostavno i izravno." /><div class="button-row"><Button>Primarna radnja ↗</Button><Button variant="secondary">Sekundarna radnja</Button><Button disabled>Onemogućeno</Button><a class="text-link" href="#forme">Tekstualna poveznica ↗</a></div><Divider label="KOMPONENTE / 05" /><div class="preview-columns"><div id="forme"><h3>Obrasci</h3><FormField id="ime" label="Ime i prezime" required /><FormField id="email" label="E-adresa" type="email" hint="Primjer pomoćnog teksta." /><FormField id="primjer" label="Primjer pogreške" error="Provjerite uneseni podatak." /><button class="ds-button ds-button--secondary" id="open-dialog" type="button">Otvori dijalog</button><Dialog id="preview-dialog" title="Primjer dijaloga"><p>Sadržaj dijaloga ostaje dostupan tipkovnicom.</p></Dialog></div><div><h3>Tehnički podaci</h3><SpecTable caption="Primjer specifikacije" rows={[{label:'Materijal',value:'Primjer'},{label:'Duljina',value:'— mm'},{label:'Jedinica',value:'kom'}]} /><State kind="loading" title="Učitavanje" message="Pripremamo sadržaj." /><State kind="empty" title="Nema rezultata" message="Pokušajte promijeniti kriterije." /><State kind="error" title="Došlo je do pogreške" message="Pokušajte ponovno." /></div></div></section>
+    <section class="preview-section preview-light"><div class="wrap"><SectionHeading eyebrow="06 / KATALOG" title="Prostor za materijal." description="Primjeri komponenti koriste neutralan prikaz bez tvrdnji o dostupnosti proizvoda." /><div class="card-grid"><ProductCard category="KATEGORIJA / 01" title="Čelični profili" description="Prostor za provjereni opis kategorije." href="/asortiman/" /><ProductCard category="KATEGORIJA / 02" title="Spojni elementi" description="Prostor za provjereni opis kategorije." href="/asortiman/" /></div></div></section>
+    <section class="preview-section wrap"><SectionHeading eyebrow="07 / POKRET" title="Pokret s namjerom." description="Suptilni prijelazi naglašavaju interakciju i poštuju postavke smanjenog kretanja." /><div class="motion-sample"><span>PRIJEĐITE POKAZIVAČEM</span><span aria-hidden="true">↗</span></div><Divider label="KRAJ / 08" /></section>
+  </main><SiteFooter />
+</BaseLayout>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#open-dialog');
+  const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog');
+  trigger?.addEventListener('click', () => dialog?.showModal());
+</script>

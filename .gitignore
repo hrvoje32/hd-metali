@@ -1,0 +1,13 @@
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
